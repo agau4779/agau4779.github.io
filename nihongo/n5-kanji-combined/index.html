@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JLPT N5 Kanji Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday study: calm, exam-room clear
+   IDEA a JLPT answer booklet with its pink-printed mark sheet (マークシート), sibling of the grammar test
+   PICTURE the question card large, beside an 800-bubble mark sheet that fills in as you answer
+   COLOUR white paper, ink, mark-sheet vermilion #d8432f, pencil graphite for marks, green/red only for right/wrong
+   TYPE Zen Kaku Gothic New for headings and Japanese, Noto Sans JP for text
+   LAYOUT laptop: title bar with score; question card left, sticky mark sheet right. phone: title, card, sheet */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#1b1a19,#efebe6);--mute:light-dark(#6a645e,#a9a29a);--sheet:light-dark(#d8432f,#f0715c);--tint:light-dark(#fdf0ed,#2a1a17);--line:light-dark(#f1c4bb,#5a2f28);--card:light-dark(#ffffff,#1d1a18);--pen:light-dark(#3a3836,#d8d3cc);--ok:light-dark(#137a52,#4cc28f);--okb:light-dark(#e6f5ee,#123326);--no:light-dark(#c42b1c,#ff7a6b);--nob:light-dark(#fdeceb,#3a1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.top{background:var(--sheet);color:#fff;padding:18px max(4vw,16px)}
+.top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+h1{font:700 clamp(28px,4vw,42px)/1.05 "Zen Kaku Gothic New",sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;font-size:14px;opacity:.92}
+.sub a{color:#fff}
+.score{display:flex;gap:22px;flex-wrap:wrap}
+.score div{display:grid}
+.score b{font:700 30px/1 "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.score span{font-size:13px;opacity:.9}
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.qnum{font:700 18px "Zen Kaku Gothic New",sans-serif;color:var(--sheet)}
+.prog{height:6px;background:var(--tint);border-radius:3px;margin:12px 0 18px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--sheet);transition:width .3s}
+.kind{display:inline-block;font-size:14px;font-weight:500;padding:3px 12px;border-radius:14px;background:var(--tint);color:var(--sheet);margin-bottom:14px}
+.q{font:500 clamp(24px,3.4vw,32px)/1.7 "Zen Kaku Gothic New",sans-serif;margin:0 0 6px}
+.hl{text-decoration:underline 3px var(--sheet);text-underline-offset:7px;font-weight:700}
+.hl.ok{text-decoration-color:var(--ok)}.hl.no{text-decoration-color:var(--no)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;grid-auto-flow:column;gap:12px;margin-top:22px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;min-height:64px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font:500 24px/1.4 "Zen Kaku Gothic New",sans-serif}
+.opt:hover:not(:disabled){background:var(--tint)}
+.opt:focus-visible,.nav button:focus-visible,.bub:focus-visible,.tg:focus-visible{outline:3px solid var(--sheet);outline-offset:2px}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--sheet);color:var(--sheet);display:grid;place-items:center;font:700 14px/1 "Noto Sans JP",sans-serif}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--nob)}.opt.no .k{background:var(--no);border-color:var(--no);color:#fff}
+.opt.dim{opacity:.55}
+.exp{margin-top:20px;padding:14px 16px;border-radius:10px;background:var(--tint);font-size:15.5px;line-height:1.65}
+.exp b{display:block;font:700 17px "Zen Kaku Gothic New",sans-serif;margin-bottom:6px}
+.exp b.ok{color:var(--ok)}.exp b.no{color:var(--no)}
+.exp .ja{font:500 20px/1.5 "Zen Kaku Gothic New",sans-serif;margin:0}
+.exp .kn{color:var(--mute);margin:0}
+.exp .tr{margin:4px 0 0}
+.exp .voc{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.nav button,.tg{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.nav .go{background:var(--sheet);border-color:var(--sheet);color:#fff;font-weight:700;margin-left:auto}
+.nav button:disabled{opacity:.4;cursor:default}
+.hint{color:var(--mute);font-size:13px;margin:14px 0 0}
+aside{position:sticky;top:16px;display:grid;gap:14px}
+.sheet{border:1.5px solid var(--sheet);border-radius:14px;padding:14px 14px 16px;background:var(--card)}
+.sheet h2{font:700 18px "Zen Kaku Gothic New",sans-serif;color:var(--sheet);margin:0 0 4px;display:flex;justify-content:space-between;gap:8px}
+.sheet h2 small{font:400 13px "Noto Sans JP",sans-serif;color:var(--mute)}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px;margin-top:8px;max-height:min(56vh,620px);overflow-y:auto;padding-right:4px}
+.row{display:grid;grid-template-columns:2.2em repeat(10,minmax(0,1fr));align-items:center;gap:2px}
+.row em{font:normal 500 13px "Noto Sans JP",sans-serif;color:var(--sheet);text-align:right;padding-right:6px;font-variant-numeric:tabular-nums}
+.bub{aspect-ratio:1;width:100%;max-width:18px;justify-self:center;border-radius:50%;border:1.3px solid var(--sheet);background:transparent;padding:0;cursor:pointer}
+.bub.ok{background:var(--pen);border-color:var(--pen)}
+.bub.no{background:var(--no);border-color:var(--no)}
+.bub.cur{box-shadow:0 0 0 2.5px var(--bg),0 0 0 4.5px var(--ink)}
+.bub.off{opacity:.25}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1.3px solid var(--sheet)}
+.legend .a{background:var(--pen);border-color:var(--pen)}.legend .b{background:var(--no);border-color:var(--no)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.seg{display:flex;flex-wrap:wrap;gap:0;border:1.5px solid var(--line);border-radius:22px;overflow:hidden}
+.seg .tg{border:0;border-radius:0}
+.tg[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.done h2{font:700 30px/1.1 "Zen Kaku Gothic New",sans-serif;margin:0 0 6px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.split div{background:var(--tint);border-radius:10px;padding:10px 14px}
+.split b{display:block;font:700 26px/1.1 "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums}
+.bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;margin:16px 0}
+.bar{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.bar div{height:10px;background:var(--tint);border-radius:5px;overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--sheet)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.confirm{display:none;gap:8px;align-items:center;font-size:14px;flex-wrap:wrap}
+.confirm.on{display:flex}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}.rows{grid-template-columns:minmax(0,1fr)}.bub{max-width:24px}.score{gap:16px}.score b{font-size:24px}.bars{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div>
+    <h1>JLPT N5 Kanji Test</h1>
+    <p class="sub">All 80 tests from <a href="https://www.japanesejlpt.com/learn-japanese/jlpt-n5-kanji-tests/">japanesejlpt.com</a> in one sitting: 800 questions.</p>
+  </div>
+  <div class="score" aria-live="polite">
+    <div><b id="sAns">0</b><span>answered of 800</span></div>
+    <div><b id="sOk">0</b><span>correct</span></div>
+    <div><b id="sPct">–</b><span>score</span></div>
+  </div>
+</div></header>
+<main>
+  <section class="card" id="card"><p class="hint">Loading questions…</p></section>
+  <aside>
+    <div class="sheet">
+      <h2>Mark sheet <small>row = original test</small></h2>
+      <div class="rows" id="rows"></div>
+      <div class="legend"><span><i></i>Unanswered</span><span><i class="a"></i>Correct</span><span><i class="b"></i>Wrong</span></div>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Question type">
+        <button class="tg" data-m="all" id="mAll">Both</button>
+        <button class="tg" data-m="read" id="mRead">Reading</button>
+        <button class="tg" data-m="write" id="mWrite">Writing</button>
+      </div>
+      <button class="tg" id="tShuf" aria-pressed="false">Shuffled order</button>
+      <button class="tg" id="tWrong">Retry wrong</button>
+      <button class="tg" id="tReset">Start over</button>
+    </div>
+    <div class="confirm" id="conf"><span id="confMsg"></span><button class="tg" id="cYes">Yes</button><button class="tg" id="cNo">Cancel</button></div>
+  </aside>
+</main>
+<script>
+{
+const KEY='n5kanji-v1';
+const card=document.getElementById('card'),rowsEl=document.getElementById('rows');
+let Q=[],S={ans:{},order:null,pos:0,shuf:false,mode:'all'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.ans)S=Object.assign(S,v)}catch(e){}}
+function shuffled(a){a=[...a];let s=Date.now()%2147483647||1;for(let i=a.length-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const inMode=i=>S.mode==='all'||(S.mode==='read')===Q[i].k2k;
+const isOk=i=>Q[i].o[S.ans[i]]===Q[i].a;
+function stats(){const v=Object.keys(S.ans);const ok=v.filter(isOk).length;return{n:v.length,ok}}
+function head(){const {n,ok}=stats();sAns.textContent=n;sOk.textContent=ok;sPct.textContent=n?Math.round(ok/n*100)+'%':'–'}
+function sheet(){
+  let h='';const cur=S.order[S.pos];
+  for(let t=1;t<=80;t++){
+    h+=`<div class="row"><em>${t}</em>`;
+    for(let k=0;k<10;k++){const i=(t-1)*10+k;if(!Q[i]){h+='<span></span>';continue}
+      const st=S.ans[i]===undefined?'':(isOk(i)?'ok':'no');
+      h+=`<button class="bub ${st}${cur===i?' cur':''}${inMode(i)?'':' off'}" data-i="${i}" aria-label="Test ${t} question ${k+1}${st?(st==='ok'?', correct':', wrong'):''}"></button>`}
+    h+='</div>'}
+  rowsEl.innerHTML=h;
+  rowsEl.querySelector('.cur')?.scrollIntoView({block:'nearest'});
+}
+function show(){
+  if(S.pos>=S.order.length){done();return}
+  const i=S.order[S.pos],q=Q[i],a=S.ans[i],answered=a!==undefined,ok=answered&&isOk(i);
+  card.className='card';
+  card.innerHTML=`
+  <div class="qhead"><span><span class="qnum">Question ${S.pos+1}</span> of ${S.order.length}</span><span>Test ${q.t} · No. ${q.n}</span></div>
+  <div class="prog"><i style="width:${S.pos/S.order.length*100}%"></i></div>
+  <span class="kind">${q.k2k?'How is the underlined word read?':'How is the underlined word written in kanji?'}</span>
+  <p class="q">${q.q.map(([s,h])=>h?`<span class="hl ${answered?(ok?'ok':'no'):''}">${esc(s)}</span>`:esc(s)).join('')}</p>
+  <div class="opts">${q.o.map((o,j)=>{let c='';if(answered)c=o===q.a?'ok':(j===a?'no':'dim');
+    return `<button class="opt ${c}" data-j="${j}" lang="ja" ${answered?'disabled':''}><span class="k">${j+1}</span><span>${esc(o)}</span></button>`}).join('')}</div>
+  ${answered?`<div class="exp"><b class="${ok?'ok':'no'}">${ok?'Correct':'Not quite. Answer: '+esc(q.a)}</b>
+    <p class="ja" lang="ja">${esc(q.ja)}</p><p class="kn" lang="ja">${esc(q.kn)}</p><p class="tr">${esc(q.en)}</p>
+    <p class="voc">Word: <span lang="ja">${esc(q.v)}（${esc(q.r)}）</span></p></div>`:''}
+  <div class="nav"><button id="bPrev" ${S.pos?'':'disabled'}>Previous</button>${answered?'':'<button id="bSkip">Skip</button>'}<button class="go" id="bNext" ${answered?'':'disabled'}>${S.pos+1===S.order.length?'See results':'Next question'}</button></div>
+  <p class="hint">Keys: 1–4 to answer, Enter or → for next, ← for previous.</p>`;
+  head();sheet();save();
+}
+function done(){
+  const {n,ok}=stats();const per=[];let r=[0,0],w=[0,0];
+  for(let t=1;t<=80;t++){let c=0,d=0;for(let k=0;k<10;k++){const i=(t-1)*10+k;if(S.ans[i]!==undefined){d++;const g=isOk(i);if(g)c++;const x=Q[i].k2k?r:w;x[1]++;if(g)x[0]++}}per.push([t,c,d])}
+  const wrong=n-ok,miss=800-n,pc=x=>x[1]?Math.round(x[0]/x[1]*100)+'%':'–';
+  card.className='card done';
+  card.innerHTML=`<h2>${n?Math.round(ok/n*100):0}% correct</h2>
+  <p>${ok} right, ${wrong} wrong${miss?`, ${miss} unanswered`:''} out of 800.</p>
+  <div class="split"><div><b>${pc(r)}</b>Reading: ${r[0]} of ${r[1]} answered</div><div><b>${pc(w)}</b>Writing: ${w[0]} of ${w[1]} answered</div></div>
+  <div class="bars">${per.filter(p=>p[2]).map(([t,c,d])=>`<div class="bar"><span>Test ${t}</span><div><i style="width:${c/d*100}%"></i></div><span>${c}/${d}</span></div>`).join('')||'<p class="hint">No answers yet.</p>'}</div>
+  <div class="nav">${wrong?'<button class="go" id="bRetry">Retry the '+wrong+' wrong</button><button id="bDl">Download wrong answers (JSON)</button>':''}<button id="bBack">Back to questions</button></div>`;
+  head();sheet();save();
+}
+function download(name,data){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  const l=document.createElement('a');l.href=url;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+const today=()=>new Date().toISOString().slice(0,10);
+function exportWrong(){
+  const items=Object.keys(S.ans).map(Number).sort((a,b)=>a-b).filter(i=>!isOk(i)).map(i=>{const q=Q[i];return{
+    test:q.t,number:q.n,type:q.k2k?'reading':'writing',
+    question:q.q.map(([s,h])=>h?`【${s}】`:s).join(''),
+    options:q.o,yourAnswer:q.o[S.ans[i]],correctAnswer:q.a,
+    explanation:{word:q.v,reading:q.r,sentence:q.ja,kana:q.kn,translation:q.en}}});
+  download(`n5-kanji-wrong-${today()}.json`,{quiz:'JLPT N5 Kanji',exported:new Date().toISOString(),count:items.length,questions:items})}
+function answer(j){const i=S.order[S.pos];if(S.ans[i]!==undefined||!Q[i].o[j])return;S.ans[i]=j;show()}
+function go(d){S.pos=Math.max(0,Math.min(S.order.length,S.pos+d));show();card.scrollIntoView({block:'nearest'})}
+function setOrder(list){S.order=list;S.pos=0}
+function base(){const l=[...Q.keys()].filter(inMode);return S.shuf?shuffled(l):l}
+let pending=null;
+function ask(msg,fn){pending=fn;confMsg.textContent=msg;conf.classList.add('on');cYes.hidden=!fn}
+cYes.onclick=()=>{conf.classList.remove('on');pending&&pending();pending=null};
+cNo.onclick=()=>{conf.classList.remove('on');pending=null};
+card.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.j!==undefined)answer(+b.dataset.j);
+  else if(b.id==='bNext'||b.id==='bSkip')go(1);
+  else if(b.id==='bPrev')go(-1);
+  else if(b.id==='bBack'){S.pos=0;show()}
+  else if(b.id==='bRetry')retry()
+  else if(b.id==='bDl')exportWrong()});
+rowsEl.addEventListener('click',e=>{const b=e.target.closest('.bub');if(!b)return;const i=+b.dataset.i;
+  if(!inMode(i)){S.mode='all';marks()}
+  let p=S.order.indexOf(i);if(p<0){setOrder(base());p=S.order.indexOf(i)}S.pos=p;show();card.scrollIntoView({block:'nearest',behavior:'smooth'})});
+function wrongList(){return Object.keys(S.ans).map(Number).filter(i=>!isOk(i)&&inMode(i))}
+function retry(){const w=wrongList();if(!w.length)return;w.forEach(i=>delete S.ans[i]);setOrder(S.shuf?shuffled(w):w.sort((a,b)=>a-b));show()}
+function marks(){for(const b of document.querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',b.dataset.m===S.mode);tShuf.setAttribute('aria-pressed',S.shuf)}
+for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>{if(S.mode===b.dataset.m)return;S.mode=b.dataset.m;marks();
+  const firstOpen=base().findIndex(i=>S.ans[i]===undefined);setOrder(base());S.pos=Math.max(0,firstOpen);show()};
+tShuf.onclick=()=>{S.shuf=!S.shuf;marks();const cur=S.order[S.pos];setOrder(base());if(cur!==undefined&&S.shuf){const p=S.order.indexOf(cur);if(p>=0){S.order.splice(p,1);S.order.unshift(cur)}}else if(cur!==undefined)S.pos=Math.max(0,S.order.indexOf(cur));show()};
+tWrong.onclick=()=>{const n=wrongList().length;if(!n){ask('No wrong answers to retry here.',null);return}ask(`Clear and retry ${n} wrong answers?`,retry)};
+tReset.onclick=()=>ask('Clear all 800 answers and start over?',()=>{S.ans={};setOrder(base());show()});
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(/^[1-4]$/.test(e.key)&&S.pos<S.order.length)answer(+e.key-1);
+  else if(e.key==='Enter'&&S.pos<S.order.length&&S.ans[S.order[S.pos]]!==undefined&&!e.target.closest('button'))go(1);
+  else if(e.key==='ArrowRight'&&S.pos<S.order.length)go(1);
+  else if(e.key==='ArrowLeft')go(-1)});
+function start(data){
+  if(data&&data.ans)S=Object.assign(S,data);else load();
+  if(!['all','read','write'].includes(S.mode))S.mode='all';
+  if(!Array.isArray(S.order)||!S.order.length||S.order.some(i=>!Q[i]))setOrder(base());
+  marks();
+  window.claude?.hot?.snapshot?.(()=>S);
+  show();
+}
+fetch('questions.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{Q=d;
+  window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{})})
+ .catch(err=>{card.innerHTML='<p class="hint">Could not load the questions ('+esc(err.message)+'). Reload to try again.</p>'});
+}
+</script>
+</body>
+</html>
